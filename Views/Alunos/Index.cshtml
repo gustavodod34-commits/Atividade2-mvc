@@ -1,0 +1,38 @@
+@model IEnumerable<MeuProjeto.Models.Aluno>
+
+@{
+    ViewData["Title"] = "Listagem de Alunos";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h1 class="display-4 text-primary">Gestão de Alunos</h1>
+        <p class="lead">Atividade Prática - Desenvolvimento Web UNINOVE</p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome do Aluno</th>
+                        <th>Matrícula (RA)</th>
+                        <th>Curso</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var aluno in Model)
+                    {
+                        <tr>
+                            <td>@aluno.Id</td>
+                            <td>@aluno.Nome</td>
+                            <td>@aluno.Matricula</td>
+                            <td>@aluno.Curso</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
